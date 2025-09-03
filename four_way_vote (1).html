@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-Way Vote: The Ultimate Decision</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .voting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .vote-option {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vote-option:nth-child(1) {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #333;
+        }
+
+        .vote-option:nth-child(2) {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .vote-option:nth-child(3) {
+            background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);
+            color: #333;
+        }
+
+        .vote-option:nth-child(4) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .vote-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .vote-option:active {
+            transform: translateY(-2px);
+        }
+
+        .vote-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .vote-count {
+            font-size: 2rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .total-votes {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.5rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .voting-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗳️ The Ultimate 4-Way Vote</h1>
+        
+        <div class="voting-grid">
+            <button class="vote-option" onclick="vote(0)">
+                <div class="vote-title">🏀 LeBron</div>
+                <div class="vote-count" id="count-0">0</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-0" style="width: 0%"></div>
+                </div>
+            </button>
+            
+            <button class="vote-option" onclick="vote(1)">
+                <div class="vote-title">✂️ Barbershop Haircut<br>That Cost a Quarter</div>
+                <div class="vote-count" id="count-1">0</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-1" style="width: 0%"></div>
+                </div>
+            </button>
+            
+            <button class="vote-option" onclick="vote(2)">
+                <div class="vote-title">👥 Adrian Explain<br>Our Friend Group</div>
+                <div class="vote-count" id="count-2">0</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-2" style="width: 0%"></div>
+                </div>
+            </button>
+            
+            <button class="vote-option" onclick="vote(3)">
+                <div class="vote-title">💻 SIX SEVEN</div>
+                <div class="vote-count" id="count-3">0</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-3" style="width: 0%"></div>
+                </div>
+            </button>
+        </div>
+        
+        <div class="total-votes">
+            Total Votes: <span id="total-votes">0</span>
+        </div>
+        
+        <button class="reset-btn" onclick="resetVotes()">🔄 Reset All Votes</button>
+    </div>
+
+    <script>
+        // Vote storage
+        let votes = {
+            0: 0, // LeBron
+            1: 0, // Barbershop haircut
+            2: 0, // Adrian explain
+            3: 0  // SIX SEVEN
+        };
+
+        // Vote function
+        function vote(option) {
+            votes[option]++;
+            updateDisplay();
+            
+            // Add a little animation effect
+            const button = document.querySelector(`.vote-option:nth-child(${option + 1})`);
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = '';
+            }, 150);
+        }
+
+        // Update display with current vote counts and percentages
+        function updateDisplay() {
+            const totalVotes = Object.values(votes).reduce((sum, count) => sum + count, 0);
+            
+            // Update individual counts and progress bars
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`count-${i}`).textContent = votes[i];
+                
+                const percentage = totalVotes > 0 ? (votes[i] / totalVotes) * 100 : 0;
+                document.getElementById(`progress-${i}`).style.width = `${percentage}%`;
+            }
+            
+            // Update total votes
+            document.getElementById('total-votes').textContent = totalVotes;
+        }
+
+        // Reset all votes
+        function resetVotes() {
+            if (confirm('Are you sure you want to reset all votes?')) {
+                votes = { 0: 0, 1: 0, 2: 0, 3: 0 };
+                updateDisplay();
+            }
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
